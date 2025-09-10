@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-mysql-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flask-mysql
+  template:
+    metadata:
+      labels:
+        app: flask-mysql
+    spec:
+      containers:
+      - name: flask-mysql
+        image: mlchaels/flask-mysql:latest
+        ports:
+        - containerPort: 5000
